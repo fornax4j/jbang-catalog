@@ -1,0 +1,23 @@
+# Fails when the catalog here is not the one in Fornax's latest release. It only reports: the copy is a release step.
+name: Catalog matches Fornax's release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: ./check-drift.sh
